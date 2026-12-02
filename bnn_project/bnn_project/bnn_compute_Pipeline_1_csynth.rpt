@@ -1,0 +1,148 @@
+
+
+================================================================
+== Vitis HLS Report for 'bnn_compute_Pipeline_1'
+================================================================
+* Date:           Wed Dec  2 03:00:44 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        bnn
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.826 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min    |    max    | min | max |                      Type                      |
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |        6|        6|  60.000 ns|  60.000 ns|    5|    5|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- Loop 1  |        4|        4|         1|          1|          1|     4|       yes|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     24|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     27|    -|
+|Register         |        -|    -|       5|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|       5|     51|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |empty_33_fu_150_p2        |         +|   0|  0|  11|           3|           1|
+    |exitcond49_i17_fu_144_p2  |      icmp|   0|  0|  13|           3|           4|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |Total                     |          |   0|  0|  24|           6|           5|
+    +--------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------+----+-----------+-----+-----------+
+    |           Name           | LUT| Input Size| Bits| Total Bits|
+    +--------------------------+----+-----------+-----+-----------+
+    |ap_done_int               |   9|          2|    1|          2|
+    |ap_sig_allocacmp_p_load8  |   9|          2|    3|          6|
+    |empty_fu_44               |   9|          2|    3|          6|
+    +--------------------------+----+-----------+-----+-----------+
+    |Total                     |  27|          6|    7|         14|
+    +--------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------+---+----+-----+-----------+
+    |     Name    | FF| LUT| Bits| Const Bits|
+    +-------------+---+----+-----+-----------+
+    |ap_CS_fsm    |  1|   0|    1|          0|
+    |ap_done_reg  |  1|   0|    1|          0|
+    |empty_fu_44  |  3|   0|    3|          0|
+    +-------------+---+----+-----+-----------+
+    |Total        |  5|   0|    5|          0|
+    +-------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------+-----+-----+------------+------------------------+--------------+
+|         RTL Ports        | Dir | Bits|  Protocol  |      Source Object     |    C Type    |
++--------------------------+-----+-----+------------+------------------------+--------------+
+|ap_clk                    |   in|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|ap_rst                    |   in|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|ap_start                  |   in|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|ap_done                   |  out|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|ap_idle                   |  out|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|ap_ready                  |  out|    1|  ap_ctrl_hs|  bnn_compute_Pipeline_1|  return value|
+|layer1_bits_3_out         |  out|   32|      ap_vld|       layer1_bits_3_out|       pointer|
+|layer1_bits_3_out_ap_vld  |  out|    1|      ap_vld|       layer1_bits_3_out|       pointer|
+|layer1_bits_2_out         |  out|   32|      ap_vld|       layer1_bits_2_out|       pointer|
+|layer1_bits_2_out_ap_vld  |  out|    1|      ap_vld|       layer1_bits_2_out|       pointer|
+|layer1_bits_1_out         |  out|   32|      ap_vld|       layer1_bits_1_out|       pointer|
+|layer1_bits_1_out_ap_vld  |  out|    1|      ap_vld|       layer1_bits_1_out|       pointer|
+|layer1_bits_out           |  out|   32|      ap_vld|         layer1_bits_out|       pointer|
+|layer1_bits_out_ap_vld    |  out|    1|      ap_vld|         layer1_bits_out|       pointer|
+|p_out                     |  out|   32|      ap_vld|                   p_out|       pointer|
+|p_out_ap_vld              |  out|    1|      ap_vld|                   p_out|       pointer|
+|p_out1                    |  out|   32|      ap_vld|                  p_out1|       pointer|
+|p_out1_ap_vld             |  out|    1|      ap_vld|                  p_out1|       pointer|
+|p_out2                    |  out|   32|      ap_vld|                  p_out2|       pointer|
+|p_out2_ap_vld             |  out|    1|      ap_vld|                  p_out2|       pointer|
+|p_out3                    |  out|   32|      ap_vld|                  p_out3|       pointer|
+|p_out3_ap_vld             |  out|    1|      ap_vld|                  p_out3|       pointer|
++--------------------------+-----+-----+------------+------------------------+--------------+
+

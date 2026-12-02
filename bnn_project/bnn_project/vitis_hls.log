@@ -1,0 +1,110 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.2 (64-bit)
+  **** SW Build 5238294 on Nov  8 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Wed Dec  2 08:51:30 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /software/common/Xilinx_Vitis/Vitis/2024.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'k1vo' on host 'ieng6-240.ucsd.edu' (Linux_x86_64 version 7.0.0-31-generic) on Wed Dec 02 08:51:34 PST 2026
+INFO: [HLS 200-10] On os Linux Mint 22.2
+INFO: [HLS 200-10] In directory '/home/linux/ieng6/oce/9a/k1vo/Read_the_docs/project_files/project5_bnn/hls'
+WARNING: [HLS 200-2053] The vitis_hls executable is deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'script.tcl'
+INFO: [HLS 200-1510] Running: open_project bnn 
+INFO: [HLS 200-10] Opening project '/home/linux/ieng6/oce/9a/k1vo/Read_the_docs/project_files/project5_bnn/hls/bnn'.
+INFO: [HLS 200-1510] Running: set_top bnn 
+INFO: [HLS 200-1510] Running: add_files bnn.cpp 
+INFO: [HLS 200-10] Adding design file 'bnn.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files bnn.h 
+INFO: [HLS 200-10] Adding design file 'bnn.h' to the project
+INFO: [HLS 200-1510] Running: add_files -tb bnn_test.cpp 
+INFO: [HLS 200-10] Adding test bench file 'bnn_test.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution solution1 
+INFO: [HLS 200-10] Opening solution '/home/linux/ieng6/oce/9a/k1vo/Read_the_docs/project_files/project5_bnn/hls/bnn/solution1'.
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1464] Running solution command: config_export -format=ip_catalog
+INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [HLS 200-1510] Running: source ./directives.tcl
+[2Kvitis_hls> [11C[2Kvitis_hls> c[12C[2Kvitis_hls> cs[13C[2K
+[1;32mcsim_design 
+csynth_design 
+[0m[32mcs_server 
+csd-a11y-settings 
+csd-automount 
+csd-background 
+csd-backlight-helper 
+csd-clipboard 
+csd-color 
+csd-datetime-mechanism 
+csd-housekeeping 
+csd-input-helper 
+csd-keyboard 
+csd-media-keys 
+csd-power 
+csd-print-notifications 
+csd-printer 
+csd-screensaver-proxy 
+csd-settings-remap 
+csd-smartcard 
+csd-wacom 
+csd-xsettings 
+csh 
+csplit 
+[0m
+[2Kvitis_hls> cs[13C[2Kvitis_hls> csi[14C[2Kvitis_hls> csim[15C[2Kvitis_hls> csim_design[22C
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../bnn_test.cpp in debug mode
+   Compiling ../../../../bnn.cpp in debug mode
+   Generating csim.exe
+-----------------------------------------------------------
+Verifying the sample: Sample 1
+Sample: Sample 1 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 7
+Predicted digit: 7
+Classification result: PASSED
+-----------------------------------------------------------
+Verifying the sample: Sample 2
+Sample: Sample 2 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 2
+Predicted digit: 2
+Classification result: PASSED
+-----------------------------------------------------------
+Verifying the sample: Sample 3
+Sample: Sample 3 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 1
+Predicted digit: 1
+Classification result: PASSED
+===========================================================
+ALL PYTHON-GENERATED GOLDEN TESTS PASSED
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:06; Allocated memory: 0.234 MB.
+[2Kvitis_hls> [11C

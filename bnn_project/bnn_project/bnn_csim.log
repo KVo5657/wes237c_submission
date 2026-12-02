@@ -1,0 +1,45 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../bnn_test.cpp in debug mode
+   Compiling ../../../../bnn.cpp in debug mode
+   Generating csim.exe
+-----------------------------------------------------------
+Verifying the sample: Sample 1
+Sample: Sample 1 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 7
+Predicted digit: 7
+Classification result: PASSED
+-----------------------------------------------------------
+Verifying the sample: Sample 2
+Sample: Sample 2 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 2
+Predicted digit: 2
+Classification result: PASSED
+-----------------------------------------------------------
+Verifying the sample: Sample 3
+Sample: Sample 3 PASSED
+  Verifying Layer 1 intermediate scores
+  Layer 1 intermediate scores PASSED
+  Verifying Layer 2 intermediate scores
+  Layer 2 intermediate scores PASSED
+  Verifying bnn_debug() final outputs
+  bnn_debug() final outputs PASSED
+Expected digit: 1
+Predicted digit: 1
+Classification result: PASSED
+===========================================================
+ALL PYTHON-GENERATED GOLDEN TESTS PASSED
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
